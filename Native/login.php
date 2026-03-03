@@ -1,7 +1,7 @@
 <?php
 session_start();
 if (isset($_SESSION['student_id'])) {
-    header("Location: index.php");
+    header("Location: profile.php");
     exit();
 }
 ?>
@@ -25,7 +25,6 @@ if (isset($_SESSION['student_id'])) {
                     <span class="badge bg-dark ms-1">Native</span>
                 </h3>
 
-                <!-- ERROR -->
                 <?php if (isset($_GET['error'])): ?>
                     <div class="alert alert-danger alert-dismissible fade show">
                         <i class="bi bi-exclamation-triangle-fill"></i>
@@ -34,7 +33,6 @@ if (isset($_SESSION['student_id'])) {
                     </div>
                 <?php endif; ?>
 
-                <!-- SUCCESS -->
                 <?php if (isset($_GET['success'])): ?>
                     <div class="alert alert-success alert-dismissible fade show">
                         <i class="bi bi-check-circle-fill"></i>
@@ -46,26 +44,24 @@ if (isset($_SESSION['student_id'])) {
                 <form action="server.php" method="POST">
                     <input type="hidden" name="action" value="login">
 
-                    <!-- EMAIL -->
                     <div class="mb-3">
                         <label class="form-label" for="email">User Email</label>
-                        <input 
-                            class="form-control" 
-                            type="email" 
-                            name="email" 
-                            id="email" 
+                        <input
+                            class="form-control"
+                            type="email"
+                            name="email"
+                            id="email"
                             required
                         >
                     </div>
 
-                    <!-- PASSWORD -->
                     <div class="mb-3">
                         <label class="form-label" for="password">User Password</label>
-                        <input 
-                            class="form-control" 
-                            type="password" 
-                            name="password" 
-                            id="password" 
+                        <input
+                            class="form-control"
+                            type="password"
+                            name="password"
+                            id="password"
                             required
                         >
                     </div>

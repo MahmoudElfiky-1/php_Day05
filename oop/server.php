@@ -7,12 +7,12 @@ $userObj = new User();
 
 switch ($action) {
 
-    // ============ REGISTER ============
+    // ========== REGISTER ==========
     case 'register':
-        $name            = trim($_POST['name']            ?? '');
-        $email           = trim($_POST['email']           ?? '');
-        $password        = trim($_POST['password']        ?? '');
-        $confirmPassword = trim($_POST['confirm_password']?? '');
+        $name            = trim($_POST['name']             ?? '');
+        $email           = trim($_POST['email']            ?? '');
+        $password        = trim($_POST['password']         ?? '');
+        $confirmPassword = trim($_POST['confirm_password'] ?? '');
 
         if ($password !== $confirmPassword) {
             header("Location: register.php?error=Passwords do not match");
@@ -21,14 +21,13 @@ switch ($action) {
 
         $result = $userObj->register($name, $email, $password);
 
-        if ($result['success']) {
-            header("Location: login.php?success=" . urlencode($result['message']));
-        } else {
-            header("Location: register.php?error=" . urlencode($result['message']));
-        }
+        header($result['success']
+            ? "Location: login.php?success=" . urlencode($result['message'])
+            : "Location: register.php?error=" . urlencode($result['message'])
+        );
         exit();
 
-    // ============ LOGIN ============
+    // ========== LOGIN ==========
     case 'login':
         $email    = trim($_POST['email']    ?? '');
         $password = trim($_POST['password'] ?? '');
@@ -39,13 +38,16 @@ switch ($action) {
             $_SESSION['student_id']    = $result['student']['id'];
             $_SESSION['student_name']  = $result['student']['name'];
             $_SESSION['student_email'] = $result['student']['email'];
-            header("Location: index.php");
+
+            // GO TO PROFILE AFTER LOGIN
+            header("Location: profile.php");
+
         } else {
             header("Location: login.php?error=" . urlencode($result['message']));
         }
         exit();
 
-    // ============ UPDATE ============
+    // ========== UPDATE ==========
     case 'update':
         if (!isset($_SESSION['student_id'])) {
             header("Location: login.php");
@@ -69,7 +71,7 @@ switch ($action) {
         }
         exit();
 
-    // ============ DELETE ============
+    // ========== DELETE ==========
     case 'delete':
         if (!isset($_SESSION['student_id'])) {
             header("Location: login.php");
@@ -91,7 +93,7 @@ switch ($action) {
         }
         exit();
 
-    // ============ LOGOUT ============
+    // ========== LOGOUT ==========
     case 'logout':
         session_destroy();
         header("Location: login.php?success=Logged out successfully");

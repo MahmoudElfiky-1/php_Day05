@@ -20,7 +20,7 @@ if (!$student) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Update Student - Native</title>
+    <title>Update - Native</title>
     <?php include 'bootstrapCss.php'; ?>
 </head>
 <body>
@@ -37,9 +37,8 @@ if (!$student) {
                 </h3>
 
                 <?php if (isset($_GET['error'])): ?>
-                    <div class="alert alert-danger alert-dismissible fade show">
+                    <div class="alert alert-danger">
                         <?php echo htmlspecialchars($_GET['error']); ?>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 <?php endif; ?>
 
@@ -48,7 +47,6 @@ if (!$student) {
                     <input type="hidden" name="id"
                            value="<?php echo $student['id']; ?>">
 
-                    <!-- NAME -->
                     <div class="mb-3">
                         <label for="name" class="form-label">User Name</label>
                         <input
@@ -61,7 +59,6 @@ if (!$student) {
                         >
                     </div>
 
-                    <!-- EMAIL -->
                     <div class="mb-3">
                         <label class="form-label" for="email">User Email</label>
                         <input

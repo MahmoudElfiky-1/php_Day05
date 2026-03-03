@@ -5,10 +5,16 @@ if (!isset($_SESSION['student_id'])) {
     exit();
 }
 
+// GET STUDENT DATA
 $id   = (int)$_SESSION['student_id'];
 $stmt = $conn->prepare("SELECT * FROM students WHERE id = :id");
 $stmt->execute([':id' => $id]);
 $student = $stmt->fetch();
+
+if (!$student) {
+    header("Location: login.php");
+    exit();
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,33 +29,87 @@ $student = $stmt->fetch();
 
 <div class="container">
     <div class="row justify-content-center">
-        <div class="col-md-5">
+        <div class="col-md-6">
+
+            <!-- SUCCESS -->
+            <?php if (isset($_GET['success'])): ?>
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <?php echo htmlspecialchars($_GET['success']); ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+
+            <!-- ERROR -->
+            <?php if (isset($_GET['error'])): ?>
+                <div class="alert alert-danger alert-dismissible fade show">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <?php echo htmlspecialchars($_GET['error']); ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+
+            <!-- PROFILE CARD -->
             <div class="card p-4 text-center">
 
-                <i class="bi bi-person-circle text-dark" style="font-size:6rem;"></i>
+                <!-- AVATAR -->
+                <div class="mb-3">
+                    <i class="bi bi-person-circle text-dark" 
+                       style="font-size: 6rem;"></i>
+                </div>
 
-                <h3 class="mt-3">
+                <!-- NAME -->
+                <h3 class="fw-bold">
                     <?php echo htmlspecialchars($student['name']); ?>
                 </h3>
 
+                <!-- EMAIL -->
                 <p class="text-muted">
                     <i class="bi bi-envelope-fill"></i>
                     <?php echo htmlspecialchars($student['email']); ?>
                 </p>
 
+                <!-- ID -->
                 <p class="text-muted">
                     <i class="bi bi-hash"></i> Student ID:
                     <strong>#<?php echo $student['id']; ?></strong>
                 </p>
 
-                <div class="d-flex gap-2 justify-content-center mt-3">
+                <hr>
+
+                <!-- INFO TABLE -->
+                <div class="table-responsive mb-4">
+                    <table class="table table-bordered text-start">
+                        <tr>
+                            <th class="bg-light" width="40%">
+                                <i class="bi bi-person-fill"></i> Name
+                            </th>
+                            <td><?php echo htmlspecialchars($student['name']); ?></td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">
+                                <i class="bi bi-envelope-fill"></i> Email
+                            </th>
+                            <td><?php echo htmlspecialchars($student['email']); ?></td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">
+                                <i class="bi bi-hash"></i> ID
+                            </th>
+                            <td>#<?php echo $student['id']; ?></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="d-flex gap-2 justify-content-center">
                     <a href="update.php?id=<?php echo $student['id']; ?>"
                        class="btn btn-warning">
                         <i class="bi bi-pencil-fill"></i> Edit Profile
                     </a>
                     <a href="server.php?action=delete&id=<?php echo $student['id']; ?>"
                        class="btn btn-danger"
-                       onclick="return confirm('Delete account permanently?')">
+                       onclick="return confirm('Delete your account permanently?')">
                         <i class="bi bi-trash-fill"></i> Delete Account
                     </a>
                 </div>

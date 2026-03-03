@@ -41,7 +41,7 @@ class User
 
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-        // Prepared Statement ✅
+        // Prepared Statement 
         $stmt = $this->conn->prepare(
             "INSERT INTO students (name, email, password) 
              VALUES (:name, :email, :password)"
@@ -66,7 +66,7 @@ class User
             return ['success' => false, 'message' => 'All fields are required'];
         }
 
-        // Prepared Statement ✅
+        // Prepared Statement 
         $stmt = $this->conn->prepare(
             "SELECT * FROM students WHERE email = :email"
         );
@@ -109,7 +109,7 @@ class User
             return ['success' => false, 'message' => 'Email already in use'];
         }
 
-        // Prepared Statement ✅
+        // Prepared Statement 
         $stmt = $this->conn->prepare(
             "UPDATE students 
              SET name  = :name,

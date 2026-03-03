@@ -5,6 +5,7 @@ if (!isset($_SESSION['student_id'])) {
     exit();
 }
 
+// GET ALL STUDENTS
 $stmt = $conn->prepare("SELECT * FROM students ORDER BY id ASC");
 $stmt->execute();
 $students = $stmt->fetchAll();
@@ -28,9 +29,12 @@ $students = $stmt->fetchAll();
                 <i class="bi bi-people-fill"></i> All Students
                 <span class="badge bg-dark ms-1">Native</span>
             </h3>
-            <span class="badge bg-secondary fs-6">
-                Total: <?php echo count($students); ?>
-            </span>
+            <div class="d-flex gap-2 align-items-center">
+                <span class="badge bg-secondary fs-6">
+                    Total: <?php echo count($students); ?>
+                </span>
+            
+            </div>
         </div>
 
         <?php if (isset($_GET['success'])): ?>
@@ -54,7 +58,6 @@ $students = $stmt->fetchAll();
                 <thead class="table-dark">
                     <tr>
                         <th>#</th>
-                        <th>ID</th>
                         <th><i class="bi bi-person"></i> Name</th>
                         <th><i class="bi bi-envelope"></i> Email</th>
                         <th><i class="bi bi-gear"></i> Actions</th>
@@ -62,13 +65,8 @@ $students = $stmt->fetchAll();
                 </thead>
                 <tbody>
                     <?php foreach ($students as $index => $student): ?>
-                    <tr class="<?php echo $student['id'] == $_SESSION['student_id'] ? 'table-info' : ''; ?>">
+                    <tr>
                         <td><?php echo $index + 1; ?></td>
-                        <td>
-                            <span class="badge bg-secondary">
-                                #<?php echo $student['id']; ?>
-                            </span>
-                        </td>
                         <td>
                             <?php echo htmlspecialchars($student['name']); ?>
                             <?php if ($student['id'] == $_SESSION['student_id']): ?>
@@ -77,10 +75,12 @@ $students = $stmt->fetchAll();
                         </td>
                         <td><?php echo htmlspecialchars($student['email']); ?></td>
                         <td>
+                            <!-- EDIT -->
                             <a href="update.php?id=<?php echo $student['id']; ?>"
                                class="btn btn-sm btn-warning">
                                 <i class="bi bi-pencil-fill"></i> Edit
                             </a>
+                            <!-- DELETE -->
                             <a href="server.php?action=delete&id=<?php echo $student['id']; ?>"
                                class="btn btn-sm btn-danger"
                                onclick="return confirm('Delete this student?')">

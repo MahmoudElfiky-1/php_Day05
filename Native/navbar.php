@@ -2,8 +2,8 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
     <div class="container">
 
-        <a class="navbar-brand" href="index.php">
-            <i class="bi bi-mortarboard-fill"></i> ITI_46
+        <a class="navbar-brand" href="allUsers.php">
+            <i class="bi bi-mortarboard-fill"></i> ITI_46 Native
         </a>
 
         <button class="navbar-toggler" type="button"
@@ -14,28 +14,18 @@
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php">
-                        <i class="bi bi-house-fill"></i> Home
-                    </a>
-                </li>
-                <li class="nav-item">
                     <a class="nav-link" href="allUsers.php">
                         <i class="bi bi-people-fill"></i> All Students
                     </a>
                 </li>
+            </ul>
+            <ul class="navbar-nav">
+                <!-- PROFILE LINK -->
                 <li class="nav-item">
                     <a class="nav-link" href="profile.php">
-                        <i class="bi bi-person-circle"></i> Profile
-                    </a>
-                </li>
-            </ul>
-
-            <ul class="navbar-nav">
-                <li class="nav-item">
-                    <span class="nav-link text-light">
-                        <i class="bi bi-person-fill"></i>
+                        <i class="bi bi-person-circle"></i>
                         <?php echo htmlspecialchars($_SESSION['student_name']); ?>
-                    </span>
+                    </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-danger" href="server.php?action=logout">
